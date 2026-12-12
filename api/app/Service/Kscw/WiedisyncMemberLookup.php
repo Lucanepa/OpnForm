@@ -135,6 +135,31 @@ class WiedisyncMemberLookup
     }
 
     /**
+     * Is the form's Wiedisync event full? Then a submission joins its waiting list, and
+     * the form says so before anyone answers. Only for forms with a Wiedisync-checked
+     * email; any failure answers false (the form then looks as usual, and Wiedisync
+     * still waitlists the sign-up and emails the member).
+     */
+    public function waitlist(Form $form): bool
+    {
+        if (!self::isConfigured() || empty(self::lookupFields($form))) {
+            return false;
+        }
+
+        return Cache::remember('kscw:wiedisync:waitlist:' . $form->slug, now()->addSeconds(30), function () use ($form) {
+            try {
+                $response = $this->client()->post('/kscw/opnform/v1/form-status', ['form_slug' => $form->slug]);
+
+                return $response->successful() && $response->json('waitlist') === true;
+            } catch (\Throwable $e) {
+                Log::warning('Wiedisync form status failed', ['error' => $e->getMessage()]);
+
+                return false;
+            }
+        });
+    }
+
+    /**
      * Replace the mapped section/teams answers with Wiedisync's values — the respondent
      * does not get to pick their own team. Runs on validated data, so the email already
      * matched exactly one member.

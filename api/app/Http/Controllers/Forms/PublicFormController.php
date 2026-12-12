@@ -45,7 +45,9 @@ class PublicFormController extends Controller
         );
 
         return (new FormResource($form))
-            ->setCleanings($formCleaner->getPerformedCleanings());
+            ->setCleanings($formCleaner->getPerformedCleanings())
+            // KSCW fork: the Wiedisync event is full → "Join waiting list"
+            ->setKscwWaitlist(app(\App\Service\Kscw\WiedisyncMemberLookup::class)->waitlist($form));
     }
 
     public function view(Request $request, Form $form)

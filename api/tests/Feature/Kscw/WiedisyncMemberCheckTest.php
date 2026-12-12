@@ -210,3 +210,23 @@ describe('sign-up listener', function () {
         expect(fn () => (new NotifyWiedisyncSignup())->handle($event))->toThrow(\Illuminate\Http\Client\RequestException::class);
     });
 });
+
+describe('waiting list', function () {
+    it('flags the public form when its Wiedisync event is full', function () {
+        Http::fake([WIEDISYNC . '/kscw/opnform/v1/form-status' => Http::response(['waitlist' => true])]);
+        [$form] = wiedisyncForm($this);
+
+        $this->getJson(route('forms.show', $form->slug))->assertJsonPath('kscw_waitlist', true);
+        Http::assertSent(fn (HttpRequest $r) => str_ends_with($r->url(), '/form-status') && $r['form_slug'] === $form->slug);
+    });
+
+    it('shows the form as usual when Wiedisync fails or the form has no member check', function () {
+        Http::fake([WIEDISYNC . '/kscw/opnform/v1/form-status' => Http::response([], 500)]);
+        [$form] = wiedisyncForm($this);
+        $this->getJson(route('forms.show', $form->slug))->assertJsonPath('kscw_waitlist', false);
+
+        $plain = $this->createForm($form->creator, $form->workspace);
+        $this->getJson(route('forms.show', $plain->slug))->assertJsonPath('kscw_waitlist', false);
+        Http::assertSentCount(1);
+    });
+});
