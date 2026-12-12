@@ -8,7 +8,8 @@
             "next": "Weiter",
             "previous": "Zurück",
             "re_fill": "Eine weitere Antwort senden",
-            "download_pdf": "PDF herunterladen"
+            "download_pdf": "PDF herunterladen",
+            "join_waitlist": "Auf die Warteliste"
         },
         "powered_by": "Bereitgestellt von",
         "password_protected": "Dieses Formular ist passwortgeschützt.",
@@ -74,6 +75,7 @@
         "toggle": {
             "yes": "Ja",
             "no": "Nein"
-        }
+        },
+        "kscw_waitlist_notice": "Dieser Anlass ist voll. Wenn du dich jetzt anmeldest, kommst du auf die Warteliste. Wird ein Platz frei, bekommst du eine E-Mail."
     }
-} 
+}

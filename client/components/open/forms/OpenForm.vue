@@ -81,6 +81,14 @@
       <!-- Captcha -->
       <LazyCaptchaWrapper v-if="form.use_captcha && !isSubmitted" :form-manager="formManager" />
 
+      <!-- KSCW fork: the Wiedisync event is full, a submission joins its waiting list -->
+      <p
+        v-if="shouldDisplayForm && form.kscw_waitlist"
+        class="w-full text-center text-sm font-medium mt-4 mb-1"
+      >
+        {{ $t('forms.kscw_waitlist_notice') }}
+      </p>
+
       <!--  Submit, Next and previous buttons  -->
       <div v-if="shouldDisplayForm" class="flex flex-wrap justify-center w-full">
         <open-form-button
@@ -101,7 +109,7 @@
               :loading="isProcessing"
               @click.prevent="emit('submit')"
             >
-              {{ form.submit_button_text || $t('forms.buttons.submit') }}
+              {{ form.kscw_waitlist ? $t('forms.buttons.join_waitlist') : (form.submit_button_text || $t('forms.buttons.submit')) }}
             </open-form-button>
           </slot>
         </template>

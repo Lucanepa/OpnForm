@@ -8,7 +8,8 @@
       "next": "Avanti",
       "previous": "Indietro",
       "re_fill": "Invia un'altra risposta",
-      "download_pdf": "Scarica PDF"
+      "download_pdf": "Scarica PDF",
+      "join_waitlist": "Iscriviti alla lista d’attesa"
     },
     "powered_by": "Realizzato con",
     "password_protected": "Questo modulo è protetto da password.",
@@ -74,6 +75,7 @@
     "toggle": {
       "yes": "Sì",
       "no": "No"
-    }
+    },
+    "kscw_waitlist_notice": "Questo evento è al completo. Se ti iscrivi ora, entri nella lista d’attesa e ti scriviamo un’e-mail se si libera un posto."
   }
 }

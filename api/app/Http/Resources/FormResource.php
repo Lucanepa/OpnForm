@@ -12,6 +12,9 @@ class FormResource extends JsonResource
 {
     private array $cleanings = [];
 
+    /** KSCW fork: set on the public form only (PublicFormController::show). */
+    private ?bool $kscwWaitlist = null;
+
     /**
      * Transform the resource into an array.
      *
@@ -76,9 +79,20 @@ class FormResource extends JsonResource
             'viewer_is_form_creator' => Auth::id() === $this->creator_id,
         ]);
 
+        if ($this->kscwWaitlist !== null) {
+            $data['kscw_waitlist'] = $this->kscwWaitlist;
+        }
+
         $data['no_branding'] = app(BrandingPolicy::class)->canRemoveFormBranding($this->resource);
 
         return $data;
+    }
+
+    public function setKscwWaitlist(bool $waitlist)
+    {
+        $this->kscwWaitlist = $waitlist;
+
+        return $this;
     }
 
     public function setCleanings(array $cleanings)

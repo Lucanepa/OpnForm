@@ -59,7 +59,7 @@
               :loading="isProcessing" 
               @click.prevent.stop="handleSubmitClick"
             >
-              {{ form.submit_button_text || $t('forms.buttons.submit') }}
+              {{ form.kscw_waitlist ? $t('forms.buttons.join_waitlist') : (form.submit_button_text || $t('forms.buttons.submit')) }}
             </open-form-button>
           </slot>
           <open-form-button v-else native-type="button" :form="form" class="mt-0.5 px-6" :loading="isProcessing" @click.stop="handleNextClick">
