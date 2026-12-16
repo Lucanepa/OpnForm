@@ -3,12 +3,14 @@
         "name": "OpnForm"
     },
     "forms": {
+        "kscw_waitlist_notice": "This event is full. If you sign up now, you join the waiting list and we email you if a place opens up.",
         "buttons": {
             "submit": "জমা দিন",
             "next": "পরবর্তী",
             "previous": "পূর্ববর্তী",
             "re_fill": "আরেকটি প্রতিক্রিয়া জমা দিন",
-            "download_pdf": "PDF ডাউনলোড করুন"
+            "download_pdf": "PDF ডাউনলোড করুন",
+            "join_waitlist": "Join waiting list"
         },
         "powered_by": "দ্বারা চালিত",
         "password_protected": "এই ফর্মটি পাসওয়ার্ড দ্বারা সুরক্ষিত।",

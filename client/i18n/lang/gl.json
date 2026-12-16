@@ -3,12 +3,14 @@
         "name": "OpnForm"
     },
     "forms": {
+        "kscw_waitlist_notice": "This event is full. If you sign up now, you join the waiting list and we email you if a place opens up.",
         "buttons": {
             "submit": "Enviar",
             "next": "Seguinte",
             "previous": "Anterior",
             "re_fill": "Enviar outra resposta",
-            "download_pdf": "Descargar PDF"
+            "download_pdf": "Descargar PDF",
+            "join_waitlist": "Join waiting list"
         },
         "powered_by": "Desenvolvido por",
         "password_protected": "Este formulario está protexido por contrasinal.",

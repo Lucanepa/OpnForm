@@ -3,12 +3,14 @@
         "name": "OpnForm"
     },
     "forms": {
+        "kscw_waitlist_notice": "This event is full. If you sign up now, you join the waiting list and we email you if a place opens up.",
         "buttons": {
             "submit": "提交",
             "next": "下一个",
             "previous": "上一个",
             "re_fill": "提交另一个回复",
-            "download_pdf": "下载 PDF"
+            "download_pdf": "下载 PDF",
+            "join_waitlist": "Join waiting list"
         },
         "powered_by": "开发者",
         "password_protected": "此表单受密码保护。",

@@ -3,12 +3,14 @@
         "name": "OpnForm"
     },
     "forms": {
+        "kscw_waitlist_notice": "This event is full. If you sign up now, you join the waiting list and we email you if a place opens up.",
         "buttons": {
             "submit": "సమర్పించండి",
             "next": "తదుపరి",
             "previous": "మునుపటి",
             "re_fill": "మరొక ప్రతిస్పందనను సమర్పించండి",
-            "download_pdf": "PDF డౌన్‌లోడ్ చేయండి"
+            "download_pdf": "PDF డౌన్‌లోడ్ చేయండి",
+            "join_waitlist": "Join waiting list"
         },
         "powered_by": "ద్వారా ఆధారితం",
         "password_protected": "ఈ ఫారమ్ పాస్‌వర్డ్‌తో రక్షించబడింది.",

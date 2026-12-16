@@ -3,12 +3,14 @@
         "name": "OpnForm"
     },
     "forms": {
+        "kscw_waitlist_notice": "This event is full. If you sign up now, you join the waiting list and we email you if a place opens up.",
         "buttons": {
             "submit": "Enviar",
             "next": "Següent",
             "previous": "Anterior",
             "re_fill": "Enviar una altra resposta",
-            "download_pdf": "Descarrega el PDF"
+            "download_pdf": "Descarrega el PDF",
+            "join_waitlist": "Join waiting list"
         },
         "powered_by": "Desenvolupat per",
         "password_protected": "Aquest formulari està protegit amb contrasenya.",

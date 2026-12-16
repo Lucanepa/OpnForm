@@ -3,12 +3,14 @@
         "name": "OpnForm"
     },
     "forms": {
+        "kscw_waitlist_notice": "This event is full. If you sign up now, you join the waiting list and we email you if a place opens up.",
         "buttons": {
             "submit": "Отправить",
             "next": "Следующий",
             "previous": "Предыдущий",
             "re_fill": "Отправить еще один ответ",
-            "download_pdf": "Скачать PDF"
+            "download_pdf": "Скачать PDF",
+            "join_waitlist": "Join waiting list"
         },
         "powered_by": "Работает на",
         "password_protected": "Эта форма защищена паролем.",

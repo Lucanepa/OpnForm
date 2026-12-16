@@ -3,12 +3,14 @@
         "name": "OpnForm"
     },
     "forms": {
+        "kscw_waitlist_notice": "This event is full. If you sign up now, you join the waiting list and we email you if a place opens up.",
         "buttons": {
             "submit": "제출",
             "next": "다음",
             "previous": "이전",
             "re_fill": "다른 답변 제출",
-            "download_pdf": "PDF 다운로드"
+            "download_pdf": "PDF 다운로드",
+            "join_waitlist": "Join waiting list"
         },
         "powered_by": "제공",
         "password_protected": "이 양식은 비밀번호로 보호되어 있습니다.",

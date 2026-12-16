@@ -3,12 +3,14 @@
         "name": "OpnForm"
     },
     "forms": {
+        "kscw_waitlist_notice": "This event is full. If you sign up now, you join the waiting list and we email you if a place opens up.",
         "buttons": {
             "submit": "Gönder",
             "next": "Sonraki",
             "previous": "Önceki",
             "re_fill": "Başka bir yanıt gönder",
-            "download_pdf": "PDF indir"
+            "download_pdf": "PDF indir",
+            "join_waitlist": "Join waiting list"
         },
         "powered_by": "Tarafından desteklenmektedir",
         "password_protected": "Bu form şifre korumalıdır.",
