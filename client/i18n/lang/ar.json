@@ -3,12 +3,14 @@
         "name": "نوت فورمز"
     },
     "forms": {
+        "kscw_waitlist_notice": "This event is full. If you sign up now, you join the waiting list and we email you if a place opens up.",
         "buttons": {
             "submit": "إرسال",
             "next": "التالي",
             "previous": "السابق",
             "re_fill": "إرسال رد آخر",
-            "download_pdf": "تنزيل PDF"
+            "download_pdf": "تنزيل PDF",
+            "join_waitlist": "Join waiting list"
         },
         "powered_by": "مشغل بواسطة",
         "password_protected": "هذا النموذج محمي بكلمة مرور.",

@@ -1,0 +1,89 @@
+/*
+ * KSCW fork: calm UI polish for the PUBLIC form renderer only.
+ * Scoped to .kscw-polish, which OpenForm / OpenFormFocused add when they are not
+ * the admin builder preview. Colours come from the form's own --form-color, so
+ * per-form theming keeps working.
+ */
+.kscw-polish {
+    --kscw-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Press feedback: 150 ms strong ease-out, only transform (no layout shift) */
+.kscw-polish button:not(:disabled),
+.kscw-polish [role="button"]:not([aria-disabled="true"]) {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 150ms;
+    transition-timing-function: var(--kscw-ease-out);
+}
+.kscw-polish button:not(:disabled):active,
+.kscw-polish [role="button"]:not([aria-disabled="true"]):active {
+    transform: scale(0.97);
+}
+
+/* Visible keyboard focus in the form's own colour (mouse clicks stay quiet) */
+.kscw-polish :is(button, a, input, select, textarea, [role="button"], [role="combobox"], [role="radio"], [role="checkbox"], [tabindex]):focus-visible {
+    outline: 2px solid var(--form-color, #4A55A2);
+    outline-offset: 2px;
+}
+
+/* Headings and statements break evenly instead of leaving one orphan word */
+.kscw-polish :is(h1, h2, h3, .nf-text, label) {
+    text-wrap: balance;
+}
+.kscw-polish .form-description {
+    text-wrap: pretty;
+}
+
+/* Numbers (scale, rating, progress, counters) do not jiggle */
+.kscw-polish :is(button, label, [role="progressbar"], .nf-text) {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Short, small error shake (2 px, 3 swings) */
+@keyframes kscw-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-3px); }
+    40% { transform: translateX(3px); }
+    60% { transform: translateX(-2px); }
+    80% { transform: translateX(2px); }
+}
+.kscw-polish .has-error {
+    animation: kscw-shake 320ms var(--kscw-ease-out) 1;
+}
+
+/* Submitted: the check draws itself once */
+@keyframes kscw-check-draw {
+    to { stroke-dashoffset: 0; }
+}
+@keyframes kscw-check-pop {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+.kscw-polish .kscw-success-check {
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 0.75rem;
+    color: var(--form-color, #4A55A2);
+    animation: kscw-check-pop 300ms var(--kscw-ease-out) 1 both;
+}
+.kscw-polish .kscw-success-check path {
+    stroke-dasharray: 30;
+    stroke-dashoffset: 30;
+    animation: kscw-check-draw 400ms var(--kscw-ease-out) 150ms 1 forwards;
+}
+
+/* Reduced motion: no movement, the final state is shown at once */
+@media (prefers-reduced-motion: reduce) {
+    .kscw-polish button:not(:disabled):active,
+    .kscw-polish [role="button"]:not([aria-disabled="true"]):active {
+        transform: none;
+    }
+    .kscw-polish .has-error,
+    .kscw-polish .kscw-success-check {
+        animation: none;
+    }
+    .kscw-polish .kscw-success-check path {
+        animation: none;
+        stroke-dashoffset: 0;
+    }
+}

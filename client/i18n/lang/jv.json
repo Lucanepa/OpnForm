@@ -3,12 +3,14 @@
         "name": "OpnForm"
     },
     "forms": {
+        "kscw_waitlist_notice": "This event is full. If you sign up now, you join the waiting list and we email you if a place opens up.",
         "buttons": {
             "submit": "Kirim",
             "next": "Sabanjure",
             "previous": "Sadurunge",
             "re_fill": "Kirim jawaban liyane",
-            "download_pdf": "Undhuh PDF"
+            "download_pdf": "Undhuh PDF",
+            "join_waitlist": "Join waiting list"
         },
         "powered_by": "Dipungkasi dening",
         "password_protected": "Formulir iki dilindhungi tembung sandi.",

@@ -3,12 +3,14 @@
         "name": "OpnForm"
     },
     "forms": {
+        "kscw_waitlist_notice": "This event is full. If you sign up now, you join the waiting list and we email you if a place opens up.",
         "buttons": {
             "submit": "جمع کرائیں",
             "next": "آگے",
             "previous": "پچھلا",
             "re_fill": "ایک اور جواب جمع کروائیں",
-            "download_pdf": "PDF ڈاؤن لوڈ کریں"
+            "download_pdf": "PDF ڈاؤن لوڈ کریں",
+            "join_waitlist": "Join waiting list"
         },
         "powered_by": "پاور بائی",
         "password_protected": "یہ فارم پاس ورڈ سے محفوظ ہے۔",

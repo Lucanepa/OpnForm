@@ -3,12 +3,14 @@
         "name": "OpnForm"
     },
     "forms": {
+        "kscw_waitlist_notice": "This event is full. If you sign up now, you join the waiting list and we email you if a place opens up.",
         "buttons": {
             "submit": "Beküldés",
             "next": "Tovább",
             "previous": "Vissza",
             "re_fill": "Új válasz beküldése",
-            "download_pdf": "PDF letöltése"
+            "download_pdf": "PDF letöltése",
+            "join_waitlist": "Join waiting list"
         },
         "powered_by": "Működteti",
         "password_protected": "Ez az űrlap jelszóval védett.",

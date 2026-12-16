@@ -2,6 +2,7 @@
   <div
     v-if="form"
     class="open-complete-form flex flex-col min-h-full"
+    :class="{ 'kscw-polish': isPublicRenderer }"
     :inert="isRestoringDraft || undefined"
     :aria-busy="isRestoringDraft || undefined"
     :dir="form?.layout_rtl ? 'rtl' : 'ltr'"
@@ -86,6 +87,10 @@
 
         <!-- Submitted view provided to renderer -->
         <template #after-submit>
+          <svg class="kscw-success-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M7.5 12.5l3 3 6-6.5" />
+          </svg>
           <TextBlock
             v-if="form.submitted_text"
             class="form-description text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap"
@@ -337,6 +342,8 @@ const isFormOwner = computed(() => {
 })
 
 const isProcessing = computed(() => formManager?.state.isProcessing ?? false)
+// KSCW: UI polish applies to respondents' forms, never to the admin builder preview
+const isPublicRenderer = computed(() => !formManager?.strategy?.value?.admin?.showAdminControls)
 const showFormCleanings = computed(() => formManager?.strategy.value.display.showFormCleanings ?? false)
 const shouldShowFormCleanings = computed(() => (
   showFormCleanings.value &&

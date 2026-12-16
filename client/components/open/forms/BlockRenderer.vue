@@ -5,6 +5,7 @@
         :is="componentVal"
         v-bind="boundProps"
         @input-filled="$emit('input-filled', { blockId: block?.id })"
+        @blur="validateOnBlur"
       />
       <template #fallback>
         <USkeleton class="w-full h-16 my-1.5" />
@@ -132,6 +133,7 @@
 <script setup>
 import { refDebounced } from '@vueuse/core'
 import { useWiedisyncLookup } from '~/composables/kscw/useWiedisyncLookup.js'
+import { useBlurValidation } from '~/composables/kscw/useBlurValidation.js'
 import ClientOnlyWrapper from '~/components/global/ClientOnlyWrapper.vue'
 import { useComponentRegistry } from '~/composables/components/useComponentRegistry'
 import TextBlock from '~/components/forms/core/TextBlock.vue'
@@ -184,6 +186,8 @@ const fieldState = computed(() => props.formManager?.fieldState)
 
 // KSCW fork: live "check in Wiedisync" on email fields
 useWiedisyncLookup(() => props.block, () => form.value, () => dataForm.value, isAdminPreview)
+// KSCW fork: validate a field when the respondent leaves it, not per keystroke
+const { validateOnBlur } = useBlurValidation(() => props.block, () => props.formManager)
 
 const { getFormComponent } = useComponentRegistry()
 
