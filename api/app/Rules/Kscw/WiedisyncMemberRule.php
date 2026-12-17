@@ -2,6 +2,7 @@
 
 namespace App\Rules\Kscw;
 
+use App\Models\Forms\Form;
 use App\Service\Kscw\WiedisyncMemberLookup;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -14,14 +15,17 @@ use Illuminate\Support\Facades\Log;
  */
 class WiedisyncMemberRule implements ValidationRule
 {
-    public function __construct(private array $property, private array $data)
+    public function __construct(private array $property, private array $data, private ?Form $form = null)
     {
     }
 
-    /** The rule for an email property, or nothing when its Wiedisync check is off. */
-    public static function for(array $property, array $data): array
+    /**
+     * The rule for an email property, or nothing when its Wiedisync check is off. `$form`
+     * turns on the "already signed up" refusal; editing an existing submission passes none.
+     */
+    public static function for(array $property, array $data, ?Form $form = null): array
     {
-        return empty($property['wiedisync_lookup']) ? [] : [new self($property, $data)];
+        return empty($property['wiedisync_lookup']) ? [] : [new self($property, $data, $form)];
     }
 
     public function validate(string $attribute, mixed $value, Closure $fail): void
@@ -36,8 +40,8 @@ class WiedisyncMemberRule implements ValidationRule
         }
 
         $result = app(WiedisyncMemberLookup::class)
-            ->lookup($value, WiedisyncMemberLookup::nameValue($this->property, $this->data));
-        $message = WiedisyncMemberLookup::message($result['status'], $this->property);
+            ->lookup($value, WiedisyncMemberLookup::nameValue($this->property, $this->data), $this->form);
+        $message = WiedisyncMemberLookup::message($result, $this->property);
         if ($message !== null) {
             $fail($message);
         }

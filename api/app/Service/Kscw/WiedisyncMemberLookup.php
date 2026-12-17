@@ -58,10 +58,21 @@ class WiedisyncMemberLookup
         return is_string($value) && trim($value) !== '' ? trim($value) : null;
     }
 
-    /** Error message for a status in the current (form) locale; null when the email is fine. */
-    public static function message(string $status, array $emailField): ?string
+    /**
+     * Error message for a lookup result in the current (form) locale; null when the email
+     * is fine. A member already signed up for the form's Wiedisync event is refused, so a
+     * second submission can't happen (Wiedisync would ignore it anyway).
+     */
+    public static function message(array $result, array $emailField): ?string
     {
-        return match ($status) {
+        $signedUp = $result['signed_up'] ?? null;
+        if (($result['status'] ?? null) === self::FOUND && is_array($signedUp)) {
+            return ($signedUp['status'] ?? null) === 'waitlisted'
+                ? __('kscw.wiedisync.already_waitlisted', ['place' => (int) ($signedUp['place'] ?? 0)])
+                : __('kscw.wiedisync.already_signed_up');
+        }
+
+        return match ($result['status'] ?? null) {
             self::FOUND => null,
             self::NOT_FOUND => __('kscw.wiedisync.not_found'),
             self::AMBIGUOUS => empty($emailField['wiedisync_name_field'])
@@ -74,7 +85,7 @@ class WiedisyncMemberLookup
     /**
      * @return array{status: string, name?: string, sections?: string[], teams?: string[]}
      */
-    public function lookup(?string $email, ?string $name = null): array
+    public function lookup(?string $email, ?string $name = null, ?Form $form = null): array
     {
         $email = mb_strtolower(trim((string) $email));
         if ($email === '') {
@@ -86,7 +97,8 @@ class WiedisyncMemberLookup
 
         // The rule, the controller fill and the live check ask the same question within
         // seconds; a short cache keeps that to one call. Errors are never cached.
-        $key = 'kscw:wiedisync:lookup:' . hash('sha256', $email . "\n" . mb_strtolower(trim((string) $name)));
+        $slug = $form?->slug;
+        $key = 'kscw:wiedisync:lookup:' . hash('sha256', $email . "\n" . mb_strtolower(trim((string) $name)) . "\n" . $slug);
         if (is_array($cached = Cache::get($key))) {
             return $cached;
         }
@@ -95,6 +107,7 @@ class WiedisyncMemberLookup
             $response = $this->client()->post('/kscw/opnform/v1/member-lookup', [
                 'email' => $email,
                 'name' => $name,
+                'form_slug' => $slug,
             ]);
         } catch (\Throwable $e) {
             Log::warning('Wiedisync member lookup failed', ['error' => $e->getMessage()]);
@@ -114,8 +127,13 @@ class WiedisyncMemberLookup
             $result['name'] = is_string($response->json('name')) ? trim($response->json('name')) : '';
             $result['sections'] = self::strings($response->json('sections'));
             $result['teams'] = self::strings($response->json('teams'));
+            $signedUp = $response->json('signed_up');
+            if (is_array($signedUp) && in_array($signedUp['status'] ?? null, ['confirmed', 'waitlisted'], true)) {
+                $result['signed_up'] = $signedUp;
+            }
         }
-        Cache::put($key, $result, now()->addMinutes(2));
+        // "Not signed up yet" lives 10 s only: right after a submit the form must see the new sign-up.
+        Cache::put($key, $result, isset($result['signed_up']) ? now()->addMinutes(2) : now()->addSeconds(10));
 
         return $result;
     }
@@ -171,7 +189,7 @@ class WiedisyncMemberLookup
             if (!is_string($email) || trim($email) === '') {
                 continue;
             }
-            $result = $this->lookup($email, self::nameValue($field, $data));
+            $result = $this->lookup($email, self::nameValue($field, $data), $form);
             if ($result['status'] === self::FOUND) {
                 $data = array_merge($data, self::mappedValues($form, $field, $result, $data));
             }
