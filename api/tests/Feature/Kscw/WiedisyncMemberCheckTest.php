@@ -78,6 +78,22 @@ describe('submit', function () {
         Http::assertSentCount(2);
     });
 
+    it('refuses a member who is already signed up or on the waiting list', function () {
+        [$form, $email, $name] = wiedisyncForm($this);
+        $post = fn () => $this->postJson(route('forms.answer', $form->slug), [$email['id'] => 'anna@example.com', $name['id'] => 'Anna']);
+
+        fakeWiedisync(['status' => 'found', 'signed_up' => ['status' => 'confirmed']]);
+        $post()->assertStatus(422)->assertJsonValidationErrors([$email['id'] => 'already signed up']);
+        Http::assertSent(fn (HttpRequest $r) => str_ends_with($r->url(), '/member-lookup') && $r['form_slug'] === $form->slug);
+
+        Cache::flush();
+        Http::swap(new \Illuminate\Http\Client\Factory());
+        fakeWiedisync(['status' => 'found', 'signed_up' => ['status' => 'waitlisted', 'place' => 3]]);
+        $post()->assertStatus(422)->assertJsonValidationErrors([$email['id'] => 'waiting list (place 3)']);
+        expect($form->submissions()->count())->toBe(0);
+        Http::assertNotSent(fn (HttpRequest $r) => str_ends_with($r->url(), '/signup'));
+    });
+
     it('refuses an unknown email on the email field', function () {
         fakeWiedisync(['status' => 'not_found']);
         [$form, $email, $name] = wiedisyncForm($this);

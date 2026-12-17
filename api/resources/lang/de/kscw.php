@@ -7,5 +7,7 @@ return [
         'ambiguous_name' => 'Mehrere Mitglieder verwenden diese E-Mail-Adresse. Bitte gib deinen Namen so ein, wie er in Wiedisync steht.',
         'ambiguous_own_email' => 'Mehrere Mitglieder verwenden diese E-Mail-Adresse. Bitte verwende deine eigene E-Mail-Adresse aus Wiedisync bzw. ClubDesk.',
         'unavailable' => 'Die E-Mail-Adresse konnte gerade nicht geprüft werden. Bitte versuche es in einer Minute nochmals.',
+        'already_signed_up' => 'Du bist bereits angemeldet.',
+        'already_waitlisted' => 'Du bist bereits auf der Warteliste (Platz :place).',
     ],
 ];

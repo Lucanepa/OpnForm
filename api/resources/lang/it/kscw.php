@@ -7,5 +7,7 @@ return [
         'ambiguous_name' => 'Più membri usano questo indirizzo e-mail. Inserisci il tuo nome esattamente come appare in Wiedisync.',
         'ambiguous_own_email' => 'Più membri usano questo indirizzo e-mail. Usa il tuo indirizzo e-mail personale di Wiedisync o ClubDesk.',
         'unavailable' => 'Al momento non è possibile verificare il tuo indirizzo e-mail. Riprova tra un minuto.',
+        'already_signed_up' => 'Sei già iscritto/a.',
+        'already_waitlisted' => 'Sei già in lista d\'attesa (posto :place).',
     ],
 ];

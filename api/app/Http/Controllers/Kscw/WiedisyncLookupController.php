@@ -42,10 +42,10 @@ class WiedisyncLookupController extends Controller
         }
         FormTranslations::applyRequestLocale($request, $form);
 
-        $result = $lookup->lookup($validated['email'], $validated['name'] ?? null);
+        $result = $lookup->lookup($validated['email'], $validated['name'] ?? null, $form);
         $body = [
             'status' => $result['status'],
-            'message' => WiedisyncMemberLookup::message($result['status'], $field),
+            'message' => WiedisyncMemberLookup::message($result, $field),
         ];
         if ($result['status'] === WiedisyncMemberLookup::FOUND && !empty($field['wiedisync_show_values'])) {
             $typed = isset($field['wiedisync_name_field']) ? [$field['wiedisync_name_field'] => $validated['name'] ?? null] : [];
